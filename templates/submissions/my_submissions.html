@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Submissions | Online Code Judge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .pending {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .accepted {
+            color: #16803c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Submissions</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Problem</th>
+            <th>Language</th>
+            <th>Verdict</th>
+            <th>Submitted At</th>
+        </tr>
+
+        {% for submission in submissions %}
+        <tr>
+            <td>
+                <a href="{% url 'submissions:submission_detail' submission.id %}">
+                    #{{ submission.id }}
+                </a>
+            </td>
+
+            <td>{{ submission.problem.title }}</td>
+
+            <td>{{ submission.get_language_display }}</td>
+
+            <td>{{ submission.get_verdict_display }}</td>
+
+            <td>{{ submission.submitted_at }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">You have not submitted any code yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/problems/">Back to Problems</a>
+
+</div>
+
+</body>
+</html>

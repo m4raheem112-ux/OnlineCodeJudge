@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submission Result</title>
+
+    {% if submission.verdict == "PENDING" or submission.verdict == "RUNNING" %}
+        <meta http-equiv="refresh" content="5">
+    {% endif %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .verdict {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        a {
+            color: #2563eb;
+        }
+
+        .waiting {
+            color: #d97706;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Submission Details</h1>
+
+    <p><strong>Submission ID:</strong> {{ submission.id }}</p>
+
+    <p><strong>Problem:</strong> {{ submission.problem.title }}</p>
+
+    <p><strong>Language:</strong> {{ submission.get_language_display }}</p>
+
+    <p>
+        <strong>Verdict:</strong>
+        <span class="verdict">
+            {{ submission.get_verdict_display }}
+        </span>
+    </p>
+
+    {% if submission.verdict == "PENDING" or submission.verdict == "RUNNING" %}
+        <p class="waiting">
+            Your code is being judged. This page will refresh automatically.
+        </p>
+    {% endif %}
+
+    <p><strong>Submitted At:</strong> {{ submission.submitted_at }}</p>
+
+    <h3>Your Source Code</h3>
+
+    <pre>{{ submission.source_code }}</pre>
+
+    <a href="/problems/">Back to Problems</a>
+
+</div>
+
+</body>
+</html>

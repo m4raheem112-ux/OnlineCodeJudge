@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ problem.title }} | Online Code Judge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        h1 { color: #172554; }
+
+        h2 {
+            margin-top: 25px;
+            color: #1e40af;
+        }
+
+        pre {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        .difficulty {
+            color: #16803c;
+            font-weight: bold;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="{% url 'problems:problem_list' %}">
+        &larr; Back to Problems
+    </a>
+
+    <h1>{{ problem.title }}</h1>
+
+    <p class="difficulty">
+        Difficulty: {{ problem.get_difficulty_display }}
+    </p>
+
+    <p>Time Limit: {{ problem.time_limit }} seconds</p>
+    <p>Memory Limit: {{ problem.memory_limit }} MB</p>
+
+    <h2>Description</h2>
+    <p>{{ problem.description|linebreaks }}</p>
+
+    <h2>Input Format</h2>
+    <p>{{ problem.input_format|linebreaks }}</p>
+
+    <h2>Output Format</h2>
+    <p>{{ problem.output_format|linebreaks }}</p>
+
+    {% if problem.constraints %}
+        <h2>Constraints</h2>
+        <p>{{ problem.constraints|linebreaks }}</p>
+    {% endif %}
+
+    <h2>Sample Test Cases</h2>
+
+    {% for test in sample_test_cases %}
+        <h3>Sample {{ forloop.counter }}</h3>
+
+        <strong>Input:</strong>
+        <pre>{{ test.input_data }}</pre>
+
+        <strong>Expected Output:</strong>
+        <pre>{{ test.expected_output }}</pre>
+    {% empty %}
+        <p>No sample test cases available.</p>
+    {% endfor %}
+
+    <hr style="margin-top: 30px;">
+
+    <h2>Submit Your Solution</h2>
+
+    {% if user.is_authenticated %}
+        <a class="submit-btn"
+           href="{% url 'submissions:submit_code' problem.id %}">
+            Submit Code
+        </a>
+    {% else %}
+        <p>Please log in to submit your solution.</p>
+        <a href="/admin/login/">Login</a>
+    {% endif %}
+
+</div>
+</body>
+</html>

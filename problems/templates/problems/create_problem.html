@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Problem - Online Code Judge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        button {
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .add-btn {
+            width: 100%;
+            margin-top: 15px;
+            background: #16a34a;
+        }
+
+        .remove-btn {
+            width: 100%;
+            margin-top: 15px;
+            background: #dc2626;
+        }
+
+        .section {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .test-case {
+            background: #f8fafc;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e0f2fe;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .checkbox-row label {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create New Problem</h1>
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST" novalidate>
+        {% csrf_token %}
+
+        <div class="section">
+            <h2>Problem Details</h2>
+
+            {% for field in form %}
+                <label>{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h2>Test Cases</h2>
+
+            {{ formset.management_form }}
+
+            {% if formset.non_form_errors %}
+                {% for error in formset.non_form_errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div id="test-cases">
+
+                {% for test_form in formset %}
+                    <div class="test-case">
+
+                        <h3>Test Case {{ forloop.counter }}</h3>
+
+                        {% for hidden in test_form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+
+                        <label>Test Case Input</label>
+                        {{ test_form.input_data }}
+
+                        {% for error in test_form.input_data.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+
+                        <label>Expected Output *</label>
+                        {{ test_form.expected_output }}
+
+                        {% for error in test_form.expected_output.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+
+                        <div class="checkbox-row">
+                            {{ test_form.is_sample }}
+                            <label>Sample Test Case</label>
+                        </div>
+
+                        <label>Points</label>
+                        {{ test_form.points }}
+
+                        {% if formset.can_delete %}
+                            <div class="checkbox-row">
+                                {{ test_form.DELETE }}
+                                <label>Delete this test case</label>
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <button type="button" class="add-btn" id="add-test-case">
+                + Add Another Test Case
+            </button>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Create Problem
+        </button>
+
+    </form>
+
+    <a class="back" href="{% url 'problems:problem_list' %}">
+        Back to Problems
+    </a>
+
+</div>
+
+<template id="empty-form-template">
+    <div class="test-case">
+
+        <h3>New Test Case</h3>
+
+        {% for hidden in formset.empty_form.hidden_fields %}
+            {{ hidden }}
+        {% endfor %}
+
+        <label>Test Case Input</label>
+        {{ formset.empty_form.input_data }}
+
+        <label>Expected Output *</label>
+        {{ formset.empty_form.expected_output }}
+
+        <div class="checkbox-row">
+            {{ formset.empty_form.is_sample }}
+            <label>Sample Test Case</label>
+        </div>
+
+        <label>Points</label>
+        {{ formset.empty_form.points }}
+
+        <div class="checkbox-row">
+            {{ formset.empty_form.DELETE }}
+            <label>Delete this test case</label>
+        </div>
+
+    </div>
+</template>
+
+<script>
+    const addButton = document.getElementById("add-test-case");
+    const container = document.getElementById("test-cases");
+    const totalForms = document.getElementById("id_test_cases-TOTAL_FORMS");
+    const template = document.getElementById("empty-form-template");
+
+    addButton.addEventListener("click", function () {
+
+        const formNumber = parseInt(totalForms.value);
+
+        const newForm = template.innerHTML.replace(
+            /__prefix__/g,
+            formNumber
+        );
+
+        container.insertAdjacentHTML("beforeend", newForm);
+
+        totalForms.value = formNumber + 1;
+    });
+</script>
+
+</body>
+</html>

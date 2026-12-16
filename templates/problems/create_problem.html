@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Problem - Online Code Judge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            padding: 10px;
+            background: #e0f2fe;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .section {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create New Problem</h1>
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Problem Title *</label>
+        <input type="text" name="title" required>
+
+        <label>Description *</label>
+        <textarea name="description" required></textarea>
+
+        <label>Input Format *</label>
+        <textarea name="input_format" required></textarea>
+
+        <label>Output Format *</label>
+        <textarea name="output_format" required></textarea>
+
+        <label>Constraints</label>
+        <textarea name="constraints"></textarea>
+
+        <label>Difficulty *</label>
+        <select name="difficulty" required>
+            {% for value, label in difficulties %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Time Limit (seconds)</label>
+        <input type="number" name="time_limit" value="2" min="1" required>
+
+        <label>Memory Limit (MB)</label>
+        <input type="number" name="memory_limit" value="256" min="1" required>
+
+
+        <div class="section">
+
+            <h2>Sample Test Case</h2>
+
+            <label>Test Case Input</label>
+            <textarea name="test_input" placeholder="Example: 5 3"></textarea>
+
+            <label>Expected Output *</label>
+            <textarea name="test_output" placeholder="Example: 8" required></textarea>
+
+        </div>
+
+        <button type="submit">Create Problem</button>
+
+    </form>
+
+    <a class="back" href="{% url 'problems:problem_list' %}">
+        Back to Problems
+    </a>
+
+</div>
+
+</body>
+</html>

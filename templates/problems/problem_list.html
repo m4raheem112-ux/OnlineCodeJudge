@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problems | Online Code Judge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .problem-card h2 {
+            margin-top: 0;
+        }
+
+        .difficulty {
+            color: #16803c;
+            font-weight: bold;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Online Code Judge</h1>
+        <h2>Available Problems</h2>
+
+        {% for problem in problems %}
+            <div class="problem-card">
+                <h2>
+                    <a href="{% url 'problems:problem_detail' problem.slug %}">
+                        {{ problem.title }}
+                    </a>
+                </h2>
+
+                <p class="difficulty">
+                    Difficulty: {{ problem.get_difficulty_display }}
+                </p>
+
+                <p>Time Limit: {{ problem.time_limit }} seconds</p>
+                <p>Memory Limit: {{ problem.memory_limit }} MB</p>
+            </div>
+        {% empty %}
+            <div class="empty">
+                No published problems available.
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

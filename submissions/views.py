@@ -16,7 +16,7 @@ def submit_code(request, problem_id):
         id=problem_id,
         is_published=True
     )
- 
+
     if request.method == "POST":
         language = request.POST.get("language")
         source_code = request.POST.get("source_code", "").strip()

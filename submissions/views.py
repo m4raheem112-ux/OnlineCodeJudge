@@ -112,7 +112,7 @@ def my_submissions(request):
 
     submissions = submissions.order_by(sort_options[sort_by])
 
-    return render(request, "submissions/my_submissions.html", {
+    context = {
         "submissions": submissions,
         "search_query": search_query,
         "selected_language": language,
@@ -120,4 +120,10 @@ def my_submissions(request):
         "selected_sort": sort_by,
         "languages": Submission.Language.choices,
         "verdicts": Submission.Verdict.choices,
-    })
+    }
+
+    return render(
+        request,
+        "submissions/my_submissions.html",
+        context
+    )

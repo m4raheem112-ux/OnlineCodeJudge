@@ -38,3 +38,8 @@ class TestCaseAdmin(admin.ModelAdmin):
     list_display = ("problem", "is_sample", "points")
     list_filter = ("is_sample",)
     search_fields = ("problem__title",)
+
+    list_select_related = ("problem",)
+    autocomplete_fields = ("problem",)
+    ordering = ("problem__title", "is_sample")
+    list_per_page = 25

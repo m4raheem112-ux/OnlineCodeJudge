@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from .models import Submission
 
@@ -30,3 +31,8 @@ class SubmissionAdmin(admin.ModelAdmin):
         "execution_time",
         "memory_used",
     )
+
+    list_select_related = ("user", "problem")
+    ordering = ("-submitted_at",)
+    list_per_page = 25
+    date_hierarchy = "submitted_at"

@@ -24,6 +24,43 @@
             color: #172554;
         }
 
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        input, select, button {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .reset {
+            background: #64748b;
+            color: white;
+            padding: 11px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
         .problem-card {
             background: white;
             padding: 20px;
@@ -51,6 +88,10 @@
             padding: 20px;
             border-radius: 10px;
         }
+
+        .result-count {
+            color: #64748b;
+        }
     </style>
 </head>
 
@@ -58,6 +99,54 @@
     <div class="container">
         <h1>Online Code Judge</h1>
         <h2>Available Problems</h2>
+
+        <form method="GET" class="filters">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search problem by title..."
+                value="{{ search_query }}"
+            >
+
+            <select name="difficulty">
+                <option value="">All Difficulties</option>
+                {% for value, label in difficulties %}
+                    <option value="{{ value }}"
+                        {% if selected_difficulty == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="sort">
+                <option value="newest"
+                    {% if selected_sort == "newest" %}selected{% endif %}>
+                    Newest First
+                </option>
+                <option value="oldest"
+                    {% if selected_sort == "oldest" %}selected{% endif %}>
+                    Oldest First
+                </option>
+                <option value="title_asc"
+                    {% if selected_sort == "title_asc" %}selected{% endif %}>
+                    Title A-Z
+                </option>
+                <option value="title_desc"
+                    {% if selected_sort == "title_desc" %}selected{% endif %}>
+                    Title Z-A
+                </option>
+            </select>
+
+            <button type="submit">Apply Filters</button>
+
+            <a href="{% url 'problems:problem_list' %}" class="reset">
+                Reset
+            </a>
+        </form>
+
+        <p class="result-count">
+            Showing {{ problems|length }} problems
+        </p>
 
         {% for problem in problems %}
             <div class="problem-card">
@@ -76,7 +165,7 @@
             </div>
         {% empty %}
             <div class="empty">
-                No published problems available.
+                No problems found. Try changing your search or filters.
             </div>
         {% endfor %}
     </div>

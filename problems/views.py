@@ -10,12 +10,42 @@ from accounts.decorators import role_required
 
 
 def problem_list(request):
-    problems = Problem.objects.filter(
-        is_published=True
-    ).order_by("created_at")
+    problems = Problem.objects.filter(is_published=True)
+
+    search_query = request.GET.get("search", "").strip()
+    difficulty = request.GET.get("difficulty", "").strip()
+    sort_by = request.GET.get("sort", "newest")
+
+    if search_query:
+        problems = problems.filter(title__icontains=search_query)
+
+    valid_difficulties = [
+        choice[0] for choice in Problem.Difficulty.choices
+    ]
+
+    if difficulty in valid_difficulties:
+        problems = problems.filter(difficulty=difficulty)
+    else:
+        difficulty = ""
+
+    sort_options = {
+        "newest": "-created_at",
+        "oldest": "created_at",
+        "title_asc": "title",
+        "title_desc": "-title",
+    }
+
+    if sort_by not in sort_options:
+        sort_by = "newest"
+
+    problems = problems.order_by(sort_options[sort_by])
 
     return render(request, "problems/problem_list.html", {
-        "problems": problems
+        "problems": problems,
+        "search_query": search_query,
+        "selected_difficulty": difficulty,
+        "selected_sort": sort_by,
+        "difficulties": Problem.Difficulty.choices,
     })
 
 
